@@ -119,9 +119,9 @@
   <div class="feature reveal">
     <ol class="flow four">
       <li><h4>1 · Find</h4><p>Detectors learn what normal looks like on <em>your</em> network from its first days of logs, then flag what strays from it. Alerts are grouped per device and ranked, so the list stays short.</p></li>
-      <li><h4>2 · Investigate</h4><p>One click on any case and an AI works it: it pulls the device's other incidents, its history, and everything it did that day compared with its own normal and the rest of the network. Then it writes a plain-English report with a verdict and a next step.</p></li>
+      <li><h4>2 · Investigate</h4><p>One click on any case and an AI works it: it pulls the device's other incidents, its history, and everything it did that day compared with its own normal and the rest of the network. Then it writes a plain-English report with a verdict and a next step, and Strayline checks every number and device in the report against the evidence before showing it as <em>Checked</em>.</p></li>
       <li><h4>3 · Contain</h4><p>If the evidence is strong, it recommends quarantine. One click records the decision and gives IT the exact firewall rule to cut the device off, and one more undoes it.</p></li>
-      <li><h4>4 · Learn</h4><p>IT marks each case <em>real threat</em>, <em>unusual but fine</em> or <em>false alarm</em>. Cleared devices stop being flagged; confirmed threats stay out of tomorrow's idea of normal.</p></li>
+      <li><h4>4 · Learn</h4><p>IT marks each case <em>real threat</em>, <em>unusual but fine</em> or <em>false alarm</em>. Cleared devices stop being flagged; confirmed threats stay out of tomorrow's idea of normal, and clearing false alarms never loosens detection below what Strayline learned at setup.</p></li>
     </ol>
   </div>
   <p class="fine">Guardrail: the AI writes the report, but it can't recommend cutting a device off unless the computed evidence includes at least one strong warning sign. In testing it recommended quarantine for every real attacker and for none of the harmless devices.</p>
@@ -150,7 +150,7 @@
   <div class="access reveal" id="access">
     <div>
       <h3>Private beta: request access</h3>
-      <p>Strayline isn't on public download yet. Tell us about you and the network you'd use it on; approved testers get a download link and a personal access code by email.</p>
+      <p>Strayline isn't on public download yet. Tell us about you, the network you'd use it on and whether you'll run it on a Mac, Linux or Windows; approved testers get the download for their system and a personal access code by email.</p>
     </div>
     <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSerDkXrrBnWQSikuMld7OXW2HN_gZHTS8qkyjh9gA5aHUESHg/viewform" target="_blank" rel="noopener">Request access</a>
   </div>
@@ -226,7 +226,7 @@
     <h3>What this is, honestly</h3>
     <ul>
       <li>Most results come from public datasets: two lab testbeds (CIC-IDS2017 and CSE-CIC-IDS2018), real malware captures (IoT-23) and real Zeek logs (UWF-ZeekData24). The one live test so far is a blind planted-attack test on a home network (all attacks caught, false alarms still too high); a business or school pilot is next.</li>
-      <li>The Linux version is new: tested on Ubuntu and in Docker, unsigned for now. The Windows installer builds and passes its tests but has not yet been tried on a clean Windows machine.</li>
+      <li>The Linux version is new: tested on Ubuntu, Rocky Linux and in Docker, unsigned for now. The Windows installer builds and passes its tests but has not yet been tried on a clean Windows machine.</li>
       <li>If a device is already infected during setup, Strayline can learn the infection as normal. It now warns when one device dominates setup traffic and stops flagged devices from shaping tomorrow's normal, which brought the infected device back to #1, but setup on a known-quiet week is still best.</li>
       <li>Quiet intrusions are caught poorly: about 20% of infiltration connections on the new network.</li>
       <li>The lab classifier alone does not transfer to new networks. Strayline depends on learning each network's own normal traffic.</li>
