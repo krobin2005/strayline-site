@@ -132,11 +132,11 @@
   <header class="sec-head reveal">
     <p class="eyebrow">Get Strayline</p>
     <h2>One download. Point it at your logs. It keeps watch.</h2>
-    <p>Run Strayline where your logs already are: on a Mac, on the Linux server next to Zeek, or on a Windows PC that reads the sensor's logs. The detector, the console and the AI come in the box. No account, and your network data never leaves your machine unless you choose a cloud AI.</p>
+    <p>Run Strayline where your logs already are: on a Mac, on the Linux server next to your sensor or log server, or on a Windows PC that reads the sensor's logs. The detector, the console and the AI come in the box. No account, and your network data never leaves your machine unless you choose a cloud AI.</p>
   </header>
   <div class="shots reveal">
     <figure><img src="assets/app-plan.jpg" alt="Setup: Strayline found 6 days of logs in a folder and recommends which days to learn from and which to check" loading="lazy" width="1600" height="1047">
-      <figcaption><b>Guided setup.</b> Choose the folder where your network's Zeek logs land; Strayline finds them even a few folders down. It recommends how many ordinary days to learn your normal from, and you can mark any day to learn from, check or skip.</figcaption></figure>
+      <figcaption><b>Guided setup.</b> Choose the folder where your network's logs land; Strayline finds them even a few folders down. It recommends how many ordinary days to learn your normal from, and you can mark any day to learn from, check or skip.</figcaption></figure>
     <figure><img src="assets/app-home.jpg" alt="Home screen: Welcome back, with a card for each network and the pre-installed demo network" loading="lazy" width="1600" height="1047">
       <figcaption><b>Keeps watch on its own.</b> Each network gets a card. As new days of logs arrive, Strayline checks them when you open the app and every morning even when it's closed, and the Dock shows how many devices still need a look. A demo network comes pre-installed, with a guided tour, before you add your own.</figcaption></figure>
     <figure><img src="assets/app-ai.jpg" alt="Settings: choose where the AI that writes case reports runs" loading="lazy" width="1600" height="1047">
@@ -144,8 +144,8 @@
   </div>
   <div class="avg platforms reveal">
     <div><b>Mac</b><span>One app for Apple Silicon Macs (macOS 26), with guided setup, the built-in AI option and a Dock badge.</span></div>
-    <div><b>Linux</b><span>One install command or Docker Compose on Ubuntu, Debian or RHEL, x86 or ARM. Runs as a service next to Zeek, checks each morning, console behind a login.</span></div>
-    <div><b>Windows</b><span>In testing: an installer for Windows 10/11 and Server that reads Zeek logs from a share on your sensor. Console in your browser, daily check in Task Scheduler.</span></div>
+    <div><b>Linux</b><span>One install command or Docker Compose on Ubuntu, Debian or RHEL, x86 or ARM. Runs as a service next to your sensor or log server, checks each morning, console behind a login.</span></div>
+    <div><b>Windows</b><span>In testing: an installer for Windows 10/11 and Server that reads the logs from a share on your sensor or log server. Console in your browser, daily check in Task Scheduler.</span></div>
   </div>
   <div class="access reveal" id="access">
     <div>
@@ -193,7 +193,7 @@
     <p>Most organizations this size can't hire a security analyst, and the big network-monitoring products are priced for large enterprises. Strayline is built to be affordable from the ground up.</p>
   </header>
   <div class="avg reveal">
-    <div><b>$0</b><span>new hardware. One app (Mac, Linux or Windows) that reads the connection logs your network already produces (Zeek).</span></div>
+    <div><b>$0</b><span>new hardware. One app (Mac, Linux or Windows) that reads the connection logs your network already produces: Zeek, NetFlow/IPFIX or FortiGate.</span></div>
     <div><b>~3 min</b><span>to process a full day of a 6.5-million-connection network, on an ordinary laptop</span></div>
     <div><b>$0</b><span>per-use AI fees with the AI built into your Mac. Claude is optional, about 1–2¢ per case report.</span></div>
     <div><b>~20</b><span>cases a day for a person to read instead of 130,000 alerts, so your existing IT staff can keep up</span></div>
@@ -215,7 +215,7 @@
     <h2>A cheap detector on every connection. AI only where a person will look.</h2>
   </header>
   <ol class="pipe reveal">
-    <li><h4>Logs</h4><p>The connection logs many networks already keep (Zeek): timing, ports, byte and packet counts, TCP flags. No payloads, no packet capture.</p></li>
+    <li><h4>Logs</h4><p>The connection logs many networks already keep: Zeek conn.log, nfdump CSV (NetFlow/IPFIX, e.g. pfSense via pflow; one-way records should be paired with <code>nfdump -b</code>, as detection is measured weaker when replies are missing) or FortiGate traffic logs (measured weaker on quiet infections). Timing, ports, byte and packet counts, TCP flags (rebuilt from how each session ended, for FortiGate). No payloads, no packet capture.</p></li>
     <li><h4>Detector</h4><p>A classifier for known attacks, plus anomaly detectors that learn your network's normal from its first days of logs. Alert lines reset daily to hold your false-alarm budget.</p></li>
     <li><h4>Incidents</h4><p>Alerts are grouped per host. Two queues pick what's worth a look: the largest incidents, plus small ones that only the anomaly detectors catch.</p></li>
     <li><h4>Investigate</h4><p>Strayline gathers the evidence on a device and an AI writes the case report: verdict, what happened, what to do next. By default it's the AI built into the Mac, so nothing leaves it.</p></li>
