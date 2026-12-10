@@ -1,10 +1,10 @@
 /* Strayline site: plain pages, one accent (the logo blue), no scroll effects. */
 :root {
-  --ink: #1c2430;
-  --muted: #5a6573;
-  --line: #dfe3e8;
-  --bg: #ffffff;
-  --panel: #f6f7f9;
+  --ink: #1e1d1a;
+  --muted: #6b675e;
+  --line: #ddd5c6;
+  --bg: #f3eee3;
+  --panel: #fbf8f2;
   --blue: #2f6db5;
   --blue-dark: #24578f;
   --red: #c8423b;
@@ -19,13 +19,13 @@ a { color: var(--blue); }
 a:hover { color: var(--blue-dark); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--panel); padding: .5rem 1rem; z-index: 10; }
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 .narrow { max-width: 700px; }
 
 /* Header */
-.top { border-bottom: 1px solid var(--line); background: #fff; }
+.top { border-bottom: 1px solid var(--line); background: var(--bg); }
 .top .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 600 20px/1 var(--serif); }
 .brand img { width: 30px; height: 30px; }
@@ -48,7 +48,7 @@ ul.plain li { margin-bottom: .4em; }
 
 .button { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 6px; font-weight: 600; font-size: 16px; }
 .button:hover { background: var(--blue-dark); color: #fff; }
-.button.secondary { background: #fff; color: var(--blue); border: 1px solid var(--blue); }
+.button.secondary { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
 .button.secondary:hover { background: var(--panel); }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1.5em; }
 
