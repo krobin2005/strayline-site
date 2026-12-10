@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product · Strayline</title>
+<meta name="description" content="What Strayline does each day: a short list of devices, an AI case report on each, a firewall rule when needed, and labels that teach it your network.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=20261210b">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="30" height="30">Strayline</a>
+    <nav class="menu" aria-label="Main">
+      <a href="product.html" aria-current="page">Product</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="testing.html">Testing</a>
+      <a href="pilot.html">Pilots</a>
+      <a href="about.html">About</a>
+      <a class="button" href="pilot.html#access">Request access</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page-head">
+  <h1>Product</h1>
+  <p class="lead">Each morning Strayline checks the previous day's network logs and gives you a short list of devices worth a look.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Try the console</h2>
+    <p class="narrow">This is the real console with recorded data: five days from a small network where one smart device was infected with Mirai-style malware. Open the top case, read its report and try the buttons. Nothing you click is saved.</p>
+    <div class="demo"><iframe src="demo/#2018-05-13" title="Strayline console demo with recorded data" loading="lazy"></iframe></div>
+    <p class="small"><a href="demo/#2018-05-13/INC-0001" target="_blank" rel="noopener">Open the demo in its own tab</a>. Recorded data from the public IoT-23 dataset (Stratosphere Lab). The same demo comes installed with Strayline.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="wrap">
+    <h2>What happens each day</h2>
+    <div class="cols two" style="margin-top:20px">
+      <div><h3>1. It learns your network</h3><p>During setup, Strayline learns what ordinary traffic looks like on your network from a few days of its logs. After that it flags devices that behave differently from that, whether or not the behavior matches a known attack.</p></div>
+      <div><h3>2. It makes a short list</h3><p>Unusual connections are grouped by device and ranked. You see the devices, not the raw alerts.</p></div>
+      <div><h3>3. It investigates</h3><p>Click a device and an AI pulls together what it did that day, compared with its own history and the rest of the network. The report gives a verdict and a next step. Strayline checks each number and device name in the report against the evidence and marks the report <em>Checked</em> or <em>Unverified</em>.</p></div>
+      <div><h3>4. You decide</h3><p>If the evidence is strong, Strayline recommends isolating the device and gives you the rule for your firewall (pf, iptables, nftables or a Cisco ACL). You mark each case as a real threat, fine or a false alarm, and Strayline stops flagging devices you have cleared.</p></div>
+    </div>
+    <p class="note" style="margin-top:12px">Strayline does not block anything by itself. It writes the rule; your IT staff apply it.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The app</h2>
+    <div class="cols" style="margin-top:20px">
+      <figure><div class="shot"><img src="assets/app-plan.jpg" alt="Setup screen recommending which days of logs to learn from" loading="lazy" width="1600" height="1047"></div>
+        <figcaption>Setup finds your logs and suggests which ordinary days to learn from.</figcaption></figure>
+      <figure><div class="shot"><img src="assets/app-home.jpg" alt="Home screen with one card per network" loading="lazy" width="1600" height="1047"></div>
+        <figcaption>One card per network. New days are checked each morning.</figcaption></figure>
+      <figure><div class="shot"><img src="assets/app-ai.jpg" alt="Settings for where the AI that writes reports runs" loading="lazy" width="1600" height="1047"></div>
+        <figcaption>You choose where the AI runs.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="wrap">
+    <h2>Where the AI runs</h2>
+    <table>
+      <tr><th>Option</th><th>What leaves your site</th><th>Cost</th></tr>
+      <tr><td>The AI built into newer Macs (Apple Intelligence)</td><td>Nothing</td><td>Free</td></tr>
+      <tr><td>A model you run yourself (Ollama)</td><td>Nothing</td><td>Free</td></tr>
+      <tr><td>Claude, with your own API key</td><td>A summary of the case with device names replaced</td><td>About 1 to 2 cents a report</td></tr>
+    </table>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p><b>Strayline</b><br>Network monitoring for schools and small organizations that have no security team.</p>
+      <p class="small">Private beta. Built at Bates College, Lewiston, Maine.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul><li><a href="product.html">Product</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="testing.html">Testing</a></li></ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul><li><a href="pilot.html">Pilots and access</a></li><li><a href="about.html">About</a></li><li><a href="mailto:krobin@bates.edu?subject=Strayline">Email us</a></li></ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

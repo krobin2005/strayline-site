@@ -3,273 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Strayline · The AI security analyst for teams that can't afford one</title>
-<meta name="description" content="Strayline is an AI security analyst for schools and mid-sized companies: it reads the network logs you already keep, finds the device that's acting wrong, investigates it and lets IT cut it off. It runs on your own Mac, Linux server or Windows PC.">
-<meta name="theme-color" content="#F3EEE3">
+<title>Strayline: find the device on your network that's been compromised</title>
+<meta name="description" content="Strayline reads the network logs you already keep and tells your IT staff each morning which devices need a look, with a plain-English report on each. It runs on your own computer.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=202611262048">
+<link rel="stylesheet" href="site.css?v=20261210b">
 </head>
 <body>
-
-<nav class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Strayline home">
-    <svg viewBox="70 80 380 300" aria-hidden="true"><path d="M88 300 C150 230 200 230 256 300 S362 370 424 300" fill="none" stroke="#2F6DB5" stroke-width="30" stroke-linecap="round"/><line x1="360" y1="206" x2="360" y2="318" stroke="#C8423B" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/><circle cx="360" cy="150" r="52" fill="none" stroke="#C8423B" stroke-width="10"/><circle cx="360" cy="150" r="34" fill="#E5534B"/></svg>
-    <span>Strayline</span>
-  </a>
-  <div class="nav-links">
-    <a href="#product">Product</a>
-    <a href="#app">Get Strayline</a>
-    <a href="#real">Real malware</a>
-    <a href="#cost">Cost</a>
-    <a href="#how">How it works</a>
-    <a href="#team">Team</a>
-    <a class="btn btn-sm" href="#access">Request access</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="30" height="30">Strayline</a>
+    <nav class="menu" aria-label="Main">
+      <a href="product.html">Product</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="testing.html">Testing</a>
+      <a href="pilot.html">Pilots</a>
+      <a href="about.html">About</a>
+      <a class="button" href="pilot.html#access">Request access</a>
+    </nav>
   </div>
-</nav>
-
-<main id="top">
-
-<!-- ───────── The film: one sticky canvas, six scenes ───────── -->
-<section class="film" id="film" aria-label="Strayline in motion">
-  <div class="stage">
-    <canvas id="stage" aria-hidden="true"></canvas>
-    <div class="stage-shade" aria-hidden="true"></div>
-    <p class="hint" id="hint"></p>
-    <div class="rail"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+<main id="main">
+<div class="wrap intro">
+  <div>
+    <h1>Find the device on your network that's been compromised.</h1>
+    <p class="lead">Strayline reads the network logs you already keep and tells your IT staff each morning which few devices need a look, with a plain-English report on each one.</p>
+    <p>It runs on a Mac, a Linux server or a Windows PC at your site. Your network data stays there.</p>
+    <div class="actions">
+      <a class="button" href="pilot.html#access">Request access</a>
+      <a class="button secondary" href="product.html">See the product</a>
+    </div>
   </div>
+  <figure class="shot"><img src="assets/app-home.jpg" alt="Strayline home screen with a card for each network and the number of devices that need a look" width="1600" height="1047"></figure>
+</div>
 
-  <div class="steps">
-    <div class="step hero" id="s0">
-      <div class="hero-copy">
-        <p class="eyebrow">Strayline · beta</p>
-        <h1>Catching the attacks nobody has seen&nbsp;yet.</h1>
-        <p class="lede">An AI security analyst for teams that can't afford one. Strayline reads the network logs you already keep, finds the device that's acting wrong, investigates it, and lets IT cut it off in one click. All on your own machine.</p>
-        <div class="cta-row">
-          <a class="btn" href="#product">See the product</a>
-          <a class="btn btn-ghost" href="#real">Tested on real malware</a>
-        </div>
-        <p class="fine">Built for schools and mid-sized companies. Your data never leaves the building.</p>
-      </div>
-      <a class="scroll-cue" href="#s1" aria-label="Scroll"><span></span></a>
-    </div>
-
-    <div class="step" id="s1">
-      <article class="card">
-        <p class="eyebrow">01 · The problem</p>
-        <h2>The attack that hurts most is the one nobody has seen before.</h2>
-        <p>Most AI security tools only recognize attacks they were trained on. Known attacks get stopped at the gate. New ones walk straight through.</p>
-        <ul class="legend">
-          <li><i class="k-known"></i>known attack, caught</li>
-          <li><i class="k-stray"></i>never-seen attack, missed</li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="step" id="s2">
-      <article class="card">
-        <p class="eyebrow">02 · Two models, one line</p>
-        <h2>One model learns the attacks we know. The other learns only what normal looks like.</h2>
-        <p>The classifier catches known families. Anomaly detectors learn what normal looks like on <em>your</em> network, from your own logs, and flag anything that strays from it, whether or not it has a name.</p>
-      </article>
-    </div>
-
-    <div class="step" id="s3">
-      <article class="card">
-        <p class="eyebrow">03 · The flood</p>
-        <p class="big"><b id="cnt-alerts">0</b></p>
-        <h2>detector alerts from 6,551,388 connections.</h2>
-        <p>One full day on a network Strayline was never trained on, at a 2% false-alarm budget. Still far more than any analyst can read.</p>
-      </article>
-    </div>
-
-    <div class="step" id="s4">
-      <article class="card">
-        <p class="eyebrow">04 · Structure first</p>
-        <p class="big"><b>1,251</b></p>
-        <h2>incidents.</h2>
-        <p>Plain code groups alerts per source host and time. No AI yet, just structure. Each cluster on screen is one real incident from that day.</p>
-      </article>
-    </div>
-
-    <div class="step" id="s5">
-      <article class="card">
-        <p class="eyebrow">05 · Rank, then let agents read</p>
-        <p class="big"><b>19</b> <span class="ok">3 / 3</span></p>
-        <h2>escalated, with the real intrusion at top priority.</h2>
-        <p>A ranking step keeps a short list of 75 incidents: the 50 largest and 25 quiet ones. An AI read them and escalated 19; all 3 top-priority escalations were the real intrusion, a compromised machine sweeping the network.</p>
-        <p class="dim">On screen: every incident on the short list, plus a sample of the 1,176 held back. Hosts were pseudonymized.</p>
-      </article>
+<section class="panel">
+  <div class="wrap">
+    <h2>Who it's for</h2>
+    <p class="narrow">Schools, clinics, town offices and companies with an IT person or two and no security staff. Big monitoring products are priced and staffed for large enterprises. Strayline is meant to be something your existing IT staff can run.</p>
+    <div class="cols" style="margin-top:28px">
+      <div><h3>A short list, not thousands of alerts</h3><p>A busy network produces millions of connections a day. Strayline groups the unusual ones by device and puts the few that matter at the top.</p></div>
+      <div><h3>A report you can read</h3><p>For each device on the list, an AI writes what happened, how sure it is and what to do next. Strayline checks every number in the report against the evidence first.</p></div>
+      <div><h3>The firewall rule, ready</h3><p>If the evidence is strong, Strayline recommends isolating the device and writes the rule for your firewall. You decide whether to apply it.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ───────── The product today ───────── -->
-<section class="sec" id="product">
-  <header class="sec-head reveal">
-    <p class="eyebrow">The product</p>
-    <h2>Every morning: a short list, a case report, and an off switch.</h2>
-    <p>Strayline is an app that turns a day of your network's connection logs into the few devices worth a look. Below is its console, live in your browser: five days of traffic from a smart-home network with one device infected by Mirai-style malware.</p>
-  </header>
-  <div class="con live reveal">
-    <div class="con-bar"><span class="dots"><i></i><i></i><i></i></span><strong>Strayline Console</strong><span class="tag tag-blue">live demo · recorded data</span>
-      <a class="live-open" href="demo/#2018-05-13/INC-0001" target="_blank" rel="noopener">Open full screen ↗</a></div>
-    <iframe src="demo/?v=202611262039#2018-05-13" title="Strayline console, live demo" loading="lazy"></iframe>
-  </div>
-  <p class="fine">Try it: the tour walks you through every feature (hit <b>Next</b>, or <b>Skip</b> to explore on your own). Or open the top case, read its AI case report, then try <b>Quarantine</b>. Pick another day on the left, or label a case. It's the real console running on IoT-23 scenario 1-1; the case reports are the ones the AI wrote on a laptop, and nothing you click is saved. The same demo comes pre-installed in every version of Strayline.</p>
-  <div class="feature reveal">
-    <ol class="flow four">
-      <li><h4>1 · Find</h4><p>Detectors learn what normal looks like on <em>your</em> network from its first days of logs, then flag what strays from it. Alerts are grouped per device and ranked, so the list stays short.</p></li>
-      <li><h4>2 · Investigate</h4><p>One click on any case and an AI works it: it pulls the device's other incidents, its history, and everything it did that day compared with its own normal and the rest of the network. Then it writes a plain-English report with a verdict and a next step, and Strayline checks every number and device in the report against the evidence before showing it as <em>Checked</em>.</p></li>
-      <li><h4>3 · Contain</h4><p>If the evidence is strong, it recommends quarantine. One click records the decision and gives IT the exact firewall rule to cut the device off, and one more undoes it.</p></li>
-      <li><h4>4 · Learn</h4><p>IT marks each case <em>real threat</em>, <em>unusual but fine</em> or <em>false alarm</em>. Cleared devices stop being flagged; confirmed threats stay out of tomorrow's idea of normal, and clearing false alarms never loosens detection below what Strayline learned at setup.</p></li>
-    </ol>
-  </div>
-  <p class="fine">Guardrail: the AI writes the report, but it can't recommend cutting a device off unless the computed evidence includes at least one strong warning sign. In testing it recommended quarantine for every real attacker and for none of the harmless devices.</p>
-</section>
-
-<!-- ───────── Get Strayline: Mac, Linux, Windows ───────── -->
-<section class="sec" id="app">
-  <header class="sec-head reveal">
-    <p class="eyebrow">Get Strayline</p>
-    <h2>One download. Point it at your logs. It keeps watch.</h2>
-    <p>Run Strayline where your logs already are: on a Mac, on the Linux server next to your sensor or log server, or on a Windows PC that reads the sensor's logs. The detector, the console and the AI come in the box. No account, and your network data never leaves your machine unless you choose a cloud AI.</p>
-  </header>
-  <div class="shots reveal">
-    <figure><img src="assets/app-plan.jpg" alt="Setup: Strayline found 6 days of logs in a folder and recommends which days to learn from and which to check" loading="lazy" width="1600" height="1047">
-      <figcaption><b>Guided setup.</b> Choose the folder where your network's logs land; Strayline finds them even a few folders down. It recommends how many ordinary days to learn your normal from, and you can mark any day to learn from, check or skip.</figcaption></figure>
-    <figure><img src="assets/app-home.jpg" alt="Home screen: Welcome back, with a card for each network and the pre-installed demo network" loading="lazy" width="1600" height="1047">
-      <figcaption><b>Keeps watch on its own.</b> Each network gets a card. As new days of logs arrive, Strayline checks them when you open the app and every morning even when it's closed, and the Dock shows how many devices still need a look. A demo network comes pre-installed, with a guided tour, before you add your own.</figcaption></figure>
-    <figure><img src="assets/app-ai.jpg" alt="Settings: choose where the AI that writes case reports runs" loading="lazy" width="1600" height="1047">
-      <figcaption><b>Your choice of AI.</b> Case reports are written by the AI built into newer Macs (Apple Intelligence: free, nothing leaves the Mac), by Claude with your own API key (about 1–2¢ a report, sending only a pseudonymized case summary), or by a model you run yourself.</figcaption></figure>
-  </div>
-  <div class="avg platforms reveal">
-    <div><b>Mac</b><span>One app for Apple Silicon Macs (macOS 26), with guided setup, the built-in AI option and a Dock badge.</span></div>
-    <div><b>Linux</b><span>One install command or Docker Compose on Ubuntu, Debian or RHEL, x86 or ARM. Runs as a service next to your sensor or log server, checks each morning, console behind a login.</span></div>
-    <div><b>Windows</b><span>In testing: an installer for Windows 10/11 and Server that reads the logs from a share on your sensor or log server. Console in your browser, daily check in Task Scheduler.</span></div>
-  </div>
-  <div class="access reveal" id="access">
+<section>
+  <div class="wrap split">
     <div>
-      <h3>Private beta: request access</h3>
-      <p>Strayline isn't on public download yet. Tell us about you, the network you'd use it on and whether you'll run it on a Mac, Linux or Windows; approved testers get the download for their system and a personal access code by email.</p>
+      <h2>Tested on real infections</h2>
+      <p>We test Strayline on public recordings of real malware and on a live network with planted attacks. In the IoT-23 recordings of 13 infected devices, the infected device topped the daily list on every day we checked.</p>
+      <p>We also publish where it falls short, such as quiet intrusions and false alarms on small networks.</p>
+      <p><a href="testing.html">How we test, and the results</a></p>
     </div>
-    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSerDkXrrBnWQSikuMld7OXW2HN_gZHTS8qkyjh9gA5aHUESHg/viewform" target="_blank" rel="noopener">Request access</a>
-  </div>
-  <p class="fine">Mac: Apple Silicon, macOS 26; the built-in AI option needs Apple Intelligence turned on. Linux: Ubuntu 22.04/24.04, Debian 12/13, RHEL/Rocky 9 or Docker; 8 GB RAM. Windows: 10/11 or Server 2019/2022, x64, in testing. Every version can use a local model (Ollama) or Claude with your own key for case reports.</p>
-</section>
-
-<!-- ───────── Real malware ───────── -->
-<section class="sec" id="real">
-  <header class="sec-head reveal">
-    <p class="eyebrow">Tested on real malware</p>
-    <h2>13 real infections it had never seen. The infected device was #1 every day.</h2>
-    <p>IoT-23 is a public set of real network logs from smart devices infected with real malware (Mirai, Okiru, Torii and others), recorded by Stratosphere Lab in Prague. Each capture went to Strayline as a brand-new network, with no labels and no tuning.</p>
-  </header>
-  <div class="avg reveal">
-    <div><b>20 / 20</b><span>days the infected device was the #1 source on the daily list, across 13 captures, out of up to ~2,500 alerting sources a day</span></div>
-    <div><b>100%</b><span>of attack traffic caught at 3.3% false alarms when the device was infected after setup (10.4M connections)</span></div>
-    <div><b>6 of 6</b><span>right calls by the AI investigator: quarantine on all 4 attack incidents, keep watching on both harmless devices</span></div>
-    <div><b>~6 s</b><span>per investigation, on a laptop, with nothing sent outside</span></div>
-  </div>
-  <p class="fine">The 6 cases: three incidents from a port scanner on a 2018 test network, the IoT-23 infected device, and two harmless devices. Full write-up of every capture, including the misses, is available on request.</p>
-
-  <header class="sec-head reveal" style="margin-top:3rem">
-    <p class="eyebrow">Blind test on a live network</p>
-    <h2>Planted attacks it couldn't see coming. All caught.</h2>
-    <p>For four days Strayline watched live traffic on a home network, about 240,000 connections. Three harmless stand-ins for real attacks ran at random times from a sealed schedule: a command-and-control beacon, an internal port sweep and a 400 MB data upload. We also ran an imitation of an AI-driven intrusion: targeted probing, bursts with pauses, small staged uploads.</p>
-  </header>
-  <div class="avg reveal">
-    <div><b>3 / 3</b><span>planted attacks caught, each in the top 3 of that day's list</span></div>
-    <div><b>#1</b><span>rank for the AI-agent-style intrusion</span></div>
-    <div><b>240k</b><span>live connections, learned from one to two days of normal traffic</span></div>
-    <div><b>Next</b><span>fewer false alarms: a quiet day still produced dozens of cases on one busy laptop</span></div>
-  </div>
-</section>
-
-<!-- ───────── Cost ───────── -->
-<section class="sec" id="cost">
-  <header class="sec-head reveal">
-    <p class="eyebrow">Why it's cheap to run</p>
-    <h2>Security-team results without the security-team bill.</h2>
-    <p>Most organizations this size can't hire a security analyst, and the big network-monitoring products are priced for large enterprises. Strayline is built to be affordable from the ground up.</p>
-  </header>
-  <div class="avg reveal">
-    <div><b>$0</b><span>new hardware. One app (Mac, Linux or Windows) that reads the connection logs your network already produces: Zeek, NetFlow/IPFIX or FortiGate.</span></div>
-    <div><b>~3 min</b><span>to process a full day of a 6.5-million-connection network, on an ordinary laptop</span></div>
-    <div><b>$0</b><span>per-use AI fees with the AI built into your Mac. Claude is optional, about 1–2¢ per case report.</span></div>
-    <div><b>~20</b><span>cases a day for a person to read instead of 130,000 alerts, so your existing IT staff can keep up</span></div>
-  </div>
-  <div class="limits reveal">
-    <h3>How it's sold</h3>
-    <ul>
-      <li>A simple monthly subscription per site, priced for schools and mid-sized businesses: a fraction of one security hire.</li>
-      <li>Through the managed IT companies that already run IT for hundreds of small businesses and schools, so one partner reaches many customers.</li>
-      <li>Starting with free pilots in shadow mode: Strayline only reads logs and never touches live traffic until you say so.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ───────── How it works ───────── -->
-<section class="sec" id="how">
-  <header class="sec-head reveal">
-    <p class="eyebrow">How it works</p>
-    <h2>A cheap detector on every connection. AI only where a person will look.</h2>
-  </header>
-  <ol class="pipe reveal">
-    <li><h4>Logs</h4><p>The connection logs many networks already keep: Zeek conn.log, nfdump CSV (NetFlow/IPFIX, e.g. pfSense via pflow; one-way records should be paired with <code>nfdump -b</code>, as detection is measured weaker when replies are missing) or FortiGate traffic logs (measured weaker on quiet infections). Timing, ports, byte and packet counts, TCP flags (rebuilt from how each session ended, for FortiGate). No payloads, no packet capture.</p></li>
-    <li><h4>Detector</h4><p>A classifier for known attacks, plus anomaly detectors that learn your network's normal from its first days of logs. Alert lines reset daily to hold your false-alarm budget.</p></li>
-    <li><h4>Incidents</h4><p>Alerts are grouped per host. Two queues pick what's worth a look: the largest incidents, plus small ones that only the anomaly detectors catch.</p></li>
-    <li><h4>Investigate</h4><p>Strayline gathers the evidence on a device and an AI writes the case report: verdict, what happened, what to do next. By default it's the AI built into the Mac, so nothing leaves it.</p></li>
-    <li><h4>Contain</h4><p>One-click quarantine with the firewall rule to apply, and an analyst's label on every case that teaches Strayline your network.</p></li>
-  </ol>
-
-  <div class="limits reveal">
-    <h3>What this is, honestly</h3>
-    <ul>
-      <li>Most results come from public datasets: two lab testbeds (CIC-IDS2017 and CSE-CIC-IDS2018), real malware captures (IoT-23) and real Zeek logs (UWF-ZeekData24). The one live test so far is a blind planted-attack test on a home network (all attacks caught, false alarms still too high); a business or school pilot is next.</li>
-      <li>The Linux version is new: tested on Ubuntu, Rocky Linux and in Docker, unsigned for now. The Windows installer builds and passes its tests but has not yet been tried on a clean Windows machine.</li>
-      <li>If a device is already infected during setup, Strayline can learn the infection as normal. It now warns when one device dominates setup traffic and stops flagged devices from shaping tomorrow's normal, which brought the infected device back to #1, but setup on a known-quiet week is still best.</li>
-      <li>Quiet intrusions are caught poorly: about 20% of infiltration connections on the new network.</li>
-      <li>The lab classifier alone does not transfer to new networks. Strayline depends on learning each network's own normal traffic.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="team">
-  <header class="sec-head reveal">
-    <p class="eyebrow">Team</p>
-    <h2>One founder, so far.</h2>
-  </header>
-  <div class="team reveal">
-    <img class="avatar" src="assets/kyle-robin.jpg" alt="Kyle Robin" width="132" height="132">
-    <div class="bio">
-      <h3>Kyle Robin</h3>
-      <p class="role">Founder · research and engineering</p>
-      <p>Sophomore at Bates College studying Digital and Computational Studies, and lead of AI research in Professor Jason Castro's lab. Designed and built Strayline's detectors, the AI investigator and the Mac app.</p>
-      <div class="cta-row">
-        <a class="btn" href="https://www.linkedin.com/in/kyle-robin-931415425" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://krobin2005.github.io/myportfolio" target="_blank" rel="noopener">Portfolio</a>
-      </div>
+    <div>
+      <h2>Looking for pilot sites</h2>
+      <p>We are looking for two or three organizations to try Strayline for 30 days at no cost. It only reads logs. It never touches live traffic, and nothing leaves your site unless you choose a cloud AI.</p>
+      <p><a href="pilot.html">How a pilot works</a></p>
     </div>
   </div>
 </section>
-
-<section class="sec cta" id="contact">
-  <div class="reveal">
-    <h2>Pilot Strayline.</h2>
-    <p>Looking for 2–3 pilot sites: a school, a mid-sized company, or a managed IT provider willing to try it on one client. It runs on a Mac, a Linux server or Windows: it reads only connection logs, never touches live traffic, and sends nothing outside your network unless you choose a cloud AI. If that's you, or you know who it is, I'd like to talk.</p>
-    <a class="btn" data-contact href="#">Get in touch</a>
-  </div>
-</section>
-
 </main>
-
 <footer class="foot">
-  <span>Strayline (beta) · built by Kyle Robin, Bates College</span>
-  <span>Catching the attacks nobody has seen yet.</span>
+  <div class="wrap">
+    <div>
+      <p><b>Strayline</b><br>Network monitoring for schools and small organizations that have no security team.</p>
+      <p class="small">Private beta. Built at Bates College, Lewiston, Maine.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul><li><a href="product.html">Product</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="testing.html">Testing</a></li></ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul><li><a href="pilot.html">Pilots and access</a></li><li><a href="about.html">About</a></li><li><a href="mailto:krobin@bates.edu?subject=Strayline">Email us</a></li></ul>
+    </div>
+  </div>
 </footer>
-
-<script src="data/replay.js?v=202611262040"></script>
-<script src="js/stream.js?v=202611262040"></script>
-<script src="js/main.js?v=202611262040"></script>
 </body>
 </html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing · Strayline</title>
+<meta name="description" content="How Strayline is tested, the results, and where it still falls short.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=20261210b">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="30" height="30">Strayline</a>
+    <nav class="menu" aria-label="Main">
+      <a href="product.html">Product</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="testing.html" aria-current="page">Testing</a>
+      <a href="pilot.html">Pilots</a>
+      <a href="about.html">About</a>
+      <a class="button" href="pilot.html#access">Request access</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap page-head">
+  <h1>Testing</h1>
+  <p class="lead">Strayline has not yet run at a customer site. Here is how we test it in the meantime, what we found, and what still falls short.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Real malware recordings (IoT-23)</h2>
+    <p class="narrow">IoT-23 is a public set of network recordings from smart devices infected with real malware, such as Mirai, Okiru and Torii, made by Stratosphere Lab in Prague. We gave each recording to Strayline as a new network, with no labels and no tuning.</p>
+    <table>
+      <tr><th>What we checked</th><th>Result</th></tr>
+      <tr><td>Was the infected device first on the daily list? (13 recordings, 20 days)</td><td>Yes, on all 20 days. This was one training run; on our main test recording, results vary between runs, and a change in December made it first on every day across 20 runs.</td></tr>
+      <tr><td>Were the AI investigator's verdicts right? (6 cases: 4 attacks, 2 harmless devices)</td><td>6 of 6, about 6 seconds each on a laptop</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="wrap">
+    <h2>Planted attacks on a live network</h2>
+    <p class="narrow">For four days Strayline watched a home network (about 240,000 connections). Three harmless stand-ins for real attacks ran at times picked in advance and kept sealed: a device calling home to a control server, a sweep of the internal network, and a 400 MB upload. We also ran an imitation of an AI-driven intrusion.</p>
+    <table>
+      <tr><th>What we checked</th><th>Result</th></tr>
+      <tr><td>Did the three planted attacks make the daily list?</td><td>All three, each in the top 3 that day</td></tr>
+      <tr><td>The imitation AI-driven intrusion</td><td>First on the list that day</td></tr>
+      <tr><td>False alarms on a quiet day</td><td>Too many: dozens of cases, mostly from one busy laptop</td></tr>
+    </table>
+    <p class="small">One run of the test. In our repeated lab runs since, the sweep sometimes ranks fourth.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where it falls short</h2>
+    <ul class="plain">
+      <li>Most results come from public datasets: CIC-IDS2017, CSE-CIC-IDS2018, IoT-23, UGR'16 and UWF-ZeekData24. A pilot at a real school or business is the next step.</li>
+      <li>Quiet intrusions are caught poorly: about 20% of infiltration connections in the 2018 lab data.</li>
+      <li>Small networks get too many false alarms, usually from one or two busy computers.</li>
+      <li>If a device is already infected during setup, Strayline can learn the infection as ordinary. It warns when one device dominates setup traffic, but setup on a known-quiet week is best.</li>
+      <li>The classifier trained on lab attacks does not carry over to new networks on its own. Strayline depends on learning each network's own traffic.</li>
+    </ul>
+    <p>The full write-up of every test, including the misses, is available on request.</p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p><b>Strayline</b><br>Network monitoring for schools and small organizations that have no security team.</p>
+      <p class="small">Private beta. Built at Bates College, Lewiston, Maine.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul><li><a href="product.html">Product</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="testing.html">Testing</a></li></ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul><li><a href="pilot.html">Pilots and access</a></li><li><a href="about.html">About</a></li><li><a href="mailto:krobin@bates.edu?subject=Strayline">Email us</a></li></ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
