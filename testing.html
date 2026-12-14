@@ -56,10 +56,25 @@
 </section>
 
 <section>
+  <div class="wrap">
+    <h2>Attacks written to hide</h2>
+    <p class="narrow">An AI wrote 29 attacks designed to blend into ordinary traffic, plus 4 harmless look-alikes. We froze them before scoring, then planted each one into real days from four networks, three runs each: 783 attack plantings in all.</p>
+    <table>
+      <tr><th>What we checked</th><th>Result</th></tr>
+      <tr><td>Did the attack show up on the daily list?</td><td>578 of 783 (74%)</td></tr>
+      <tr><td>Did it get a review item of its own?</td><td>397 of 783 (51%), up from 22% before December's changes</td></tr>
+      <tr><td>Harmless look-alikes that also got an item</td><td>75 of 108</td></tr>
+    </table>
+    <p class="small">Weakest on the 2017 lab network (34 of 87 got their own item) and on quiet days of the IoT recordings.</p>
+  </div>
+</section>
+
+<section class="panel">
   <div class="wrap narrow">
     <h2>Where it falls short</h2>
     <ul class="plain">
       <li>Most results come from public datasets: CIC-IDS2017, CSE-CIC-IDS2018, IoT-23, UGR'16 and UWF-ZeekData24. A pilot at a real school or business is the next step.</li>
+      <li>AWS support is new. Strayline reads VPC Flow Logs but has not yet run on a real AWS account. In development: CloudTrail (who did what in the account), GuardDuty's findings in the same daily list, machine names from EC2, and local lists of known-bad addresses.</li>
       <li>Quiet intrusions are caught poorly: about 20% of infiltration connections in the 2018 lab data.</li>
       <li>Small networks get too many false alarms, usually from one or two busy computers.</li>
       <li>If a device is already infected during setup, Strayline can learn the infection as ordinary. It warns when one device dominates setup traffic, but setup on a known-quiet week is best.</li>
