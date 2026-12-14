@@ -35,6 +35,7 @@
       <h2>How a pilot works</h2>
       <ul class="plain">
         <li>You install Strayline on a Mac, a Linux server or a Windows PC that can read your network's logs.</li>
+        <li>On AWS, one CloudFormation stack installs it in your own account, next to GuardDuty and whatever else you run. It turns on VPC Flow Logs (or reads the ones you have) and starts one small server with no inbound ports that can only read those logs. Nothing you run is changed or replaced, and the logs never leave your account.</li>
         <li>It learns from a few ordinary days, then checks each new day.</li>
         <li>It only reads logs. It never touches live traffic.</li>
         <li>Nothing leaves your site unless you choose a cloud AI for reports.</li>

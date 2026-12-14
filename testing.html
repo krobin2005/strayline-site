@@ -71,10 +71,24 @@
 
 <section class="panel">
   <div class="wrap narrow">
+    <h2>AWS flow logs</h2>
+    <p class="narrow">AWS records less than Zeek: one line per direction, summed over a time window, with no connection details unless you add TCP flags. To see what that costs, we rewrote real Zeek days the way AWS would log them and ran the same tests.</p>
+    <table>
+      <tr><th>Log format</th><th>Hidden attacks with an item of their own</th><th>Planted home attacks still caught</th></tr>
+      <tr><td>Zeek (for comparison)</td><td>363 of 696</td><td>all</td></tr>
+      <tr><td>AWS recommended: 1-minute window, TCP flags</td><td>370 of 696</td><td>all; in one run a port sweep ranked 14th instead of 2nd</td></tr>
+      <tr><td>AWS default: 10-minute window, no TCP flags</td><td>365 of 696</td><td>missed a quiet beacon in 6 of 9 runs and an upload in 3 of 9</td></tr>
+    </table>
+    <p class="small">These are reshaped logs, not real AWS traffic. A test on a real AWS account with planted attacks is running now.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
     <h2>Where it falls short</h2>
     <ul class="plain">
       <li>Most results come from public datasets: CIC-IDS2017, CSE-CIC-IDS2018, IoT-23, UGR'16 and UWF-ZeekData24. A pilot at a real school or business is the next step.</li>
-      <li>AWS support is new. Strayline reads VPC Flow Logs but has not yet run on a real AWS account. In development: CloudTrail (who did what in the account), GuardDuty's findings in the same daily list, machine names from EC2, and local lists of known-bad addresses.</li>
+      <li>AWS support is new. The one-step install runs on a real AWS test account, but detection on real AWS traffic is still being measured, and AWS's default flow-log format is weaker than the recommended one. In development: CloudTrail (who did what in the account), GuardDuty's findings in the same daily list, machine names from EC2, and local lists of known-bad addresses.</li>
       <li>Quiet intrusions are caught poorly: about 20% of infiltration connections in the 2018 lab data.</li>
       <li>Small networks get too many false alarms, usually from one or two busy computers.</li>
       <li>If a device is already infected during setup, Strayline can learn the infection as ordinary. It warns when one device dominates setup traffic, but setup on a known-quiet week is best.</li>
