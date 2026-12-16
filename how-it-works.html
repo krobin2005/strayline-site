@@ -39,6 +39,7 @@
         <li><b>NetFlow or IPFIX</b>, through nfdump CSV (for example from pfSense or OPNsense). Pair one-way records with <code>nfdump -b</code>: detection is weaker when replies are missing.</li>
         <li><b>FortiGate</b> traffic logs. Detection of quiet infections is weaker than with Zeek.</li>
         <li><b>AWS VPC Flow Logs</b>, read from a copy of their S3 bucket. Use the 1-minute format with TCP flags: on lab data reshaped to look like VPC logs it matched Zeek on our attack tests except one case, while AWS's default format missed quiet beacons and uploads. It now runs on a real AWS test account; detection on real AWS traffic is being measured.</li>
+        <li><b>AWS CloudTrail</b>, read from the trail's S3 bucket, including KMS-encrypted trails and one account's share of an organization trail. Strayline learns how each user, role and AWS service normally uses the account and lists the ones acting out of character, each with its reasons. It reads management events only.</li>
       </ul>
     </div>
     <div>
